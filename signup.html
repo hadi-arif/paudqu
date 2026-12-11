@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun - PAUDQu Al-Ikhlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/js/tw-config.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/paudqu.css">
+</head>
+<body class="font-body">
+<main class="min-h-screen grid lg:grid-cols-2">
+
+    <aside class="relative overflow-hidden bg-mint border-b-[3px] lg:border-b-0 lg:border-r-[3px] border-ink px-8 py-8 lg:py-12 flex flex-col items-center justify-center text-center">
+        <img src="assets/img/cloud.svg" alt="" class="cloud-drift w-24" style="top:8%;animation-duration:60s">
+        <img src="assets/img/cloud.svg" alt="" class="cloud-drift w-32 hidden lg:block" style="top:72%;animation-duration:90s;animation-delay:-35s">
+        <div class="relative">
+            <img src="assets/img/mascot.svg" alt="" class="w-20 lg:w-44 mx-auto mb-3 lg:mb-8 bob">
+            <h1 class="font-display font-extrabold text-3xl lg:text-5xl mb-2">Ayo Bergabung!</h1>
+            <p class="font-bold text-sm lg:text-lg max-w-xs mx-auto">Buat akun wali murid untuk memulai pendaftaran si kecil.</p>
+            <div class="hidden lg:flex gap-3 justify-center mt-8" aria-hidden="true">
+                <div class="abc abc-sm" style="--i:0;--r:-6deg;background:var(--sun)">P</div>
+                <div class="abc abc-sm" style="--i:1;--r:4deg;background:var(--coral)">A</div>
+                <div class="abc abc-sm" style="--i:2;--r:-3deg;background:#fff">U</div>
+                <div class="abc abc-sm" style="--i:3;--r:6deg;background:var(--grape)">D</div>
+            </div>
+        </div>
+    </aside>
+
+    <section class="flex items-center justify-center p-6 py-10">
+        <div class="sticker p-7 md:p-9 w-full max-w-md pop-in">
+            <h2 class="font-extrabold text-3xl mb-1">Buat Akun Baru</h2>
+            <p class="font-semibold text-sm mb-6" style="color:var(--ink-soft)">Silakan isi data wali murid untuk mendaftar.</p>
+
+            <form action="proses_register.php" method="POST">
+                <div class="mb-4">
+                    <label class="label" for="nama">Nama Lengkap Wali</label>
+                    <input type="text" id="nama" name="nama" required class="field" placeholder="Contoh: Budi Santoso">
+                </div>
+
+                <div class="mb-4">
+                    <label class="label" for="email_telepon">Email atau Nomor Telepon</label>
+                    <input type="text" id="email_telepon" name="email_telepon" required class="field" placeholder="email@contoh.com atau 0812...">
+                </div>
+
+                <div class="mb-6">
+                    <label class="label" for="password">Password</label>
+                    <div class="relative">
+                        <input type="password" id="password" name="password" required minlength="6" class="field !pr-12" placeholder="Minimal 6 karakter">
+                        <button type="button" class="absolute inset-y-0 right-0 px-4" onclick="togglePassword()" aria-label="Tampilkan password">
+                            <i class="fas fa-eye" id="eye-icon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" name="daftar" class="btn btn-sun btn-lg w-full">Daftar Sekarang</button>
+            </form>
+
+            <div class="mt-6 text-center text-sm font-semibold">
+                Sudah punya akun? <a href="login.php" class="font-extrabold underline decoration-[3px] decoration-coral underline-offset-4">Masuk di sini</a>
+            </div>
+            <div class="mt-4 text-center">
+                <a href="index.php" class="text-xs font-bold hover:underline" style="color:var(--ink-soft)">&larr; Kembali ke Beranda</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    function togglePassword() {
+        const i = document.getElementById('password'), eye = document.getElementById('eye-icon');
+        const show = i.type === 'password';
+        i.type = show ? 'text' : 'password';
+        eye.classList.toggle('fa-eye', !show);
+        eye.classList.toggle('fa-eye-slash', show);
+    }
+</script>
+</body>
+</html>

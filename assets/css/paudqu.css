@@ -1,0 +1,170 @@
+/* =========================================================
+   PAUDqu - Sistem Desain "Kertas Tempel & Stiker"
+   Garis tepi navy tebal + bayangan solid, seperti hasil
+   guntingan kertas warna di dinding kelas.
+   ========================================================= */
+:root{
+  --ink:#1B2559; --ink-soft:#4B5584;
+  --cloud:#EAF6FF; --cloud-deep:#BFE2FF;
+  --sun:#FFC93C; --sun-soft:#FFF1BF;
+  --coral:#FF7A6B; --coral-soft:#FFE0DC;
+  --mint:#5FD9A3; --mint-soft:#D5F6E7;
+  --grape:#9B7BFF; --grape-soft:#E9E1FF;
+  --line:3px solid var(--ink);
+  --pop:4px 4px 0 var(--ink);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',system-ui,sans-serif; color:var(--ink);
+  background-color:var(--cloud);
+  background-image:radial-gradient(rgba(27,37,89,.07) 1.5px,transparent 1.5px);
+  background-size:24px 24px;
+}
+.font-display{font-family:'Baloo 2','Nunito',sans-serif}
+h1,h2,h3,h4{font-family:'Baloo 2','Nunito',sans-serif;line-height:1.1}
+:focus-visible{outline:4px solid var(--grape);outline-offset:3px;border-radius:12px}
+
+/* ---------- Tombol ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;cursor:pointer;
+  font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;
+  padding:.65rem 1.4rem;border-radius:999px;border:var(--line);background:#fff;color:var(--ink);
+  box-shadow:var(--pop);transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn-sun{background:var(--sun)} .btn-coral{background:var(--coral)} .btn-mint{background:var(--mint)}
+.btn-grape{background:var(--grape)} .btn-cloud{background:var(--cloud-deep)}
+.btn-sm{padding:.35rem .95rem;font-size:.85rem;box-shadow:3px 3px 0 var(--ink)}
+.btn-lg{padding:.85rem 1.9rem;font-size:1.15rem}
+.btn-icon{width:2.1rem;height:2.1rem;padding:0;font-size:.85rem;box-shadow:2px 2px 0 var(--ink)}
+
+/* ---------- Kartu stiker ---------- */
+.sticker{background:#fff;border:var(--line);border-radius:24px;box-shadow:var(--pop)}
+.sticker-flat{background:#fff;border:var(--line);border-radius:24px}
+.tilt{transform:rotate(var(--r,0deg));transition:transform .25s ease}
+.tilt:hover{transform:rotate(0deg) translateY(-4px)}
+.bg-dots-soft{background-image:radial-gradient(rgba(27,37,89,.07) 1.5px,transparent 1.5px);background-size:24px 24px}
+
+/* ---------- Isian formulir ---------- */
+.label{display:block;font-weight:800;font-size:.9rem;margin-bottom:.4rem}
+.field{width:100%;background:#fff;color:var(--ink);font-weight:600;border:2.5px solid var(--ink);
+  border-radius:16px;padding:.7rem 1rem;transition:box-shadow .15s ease}
+.field::placeholder{color:#8E97BD;font-weight:600}
+.field:focus{outline:none;box-shadow:0 0 0 4px var(--sun)}
+.field[type=file]{padding:.45rem}
+.field[type=file]::file-selector-button{margin-right:.8rem;border:2.5px solid var(--ink);border-radius:999px;
+  background:var(--sun);color:var(--ink);font-family:'Baloo 2',sans-serif;font-weight:700;padding:.3rem 1rem;cursor:pointer}
+select.field{appearance:auto}
+
+/* Pilihan kartu (radio) */
+.choice{position:relative;display:block;cursor:pointer}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.choice-body{border:var(--line);border-radius:20px;background:#fff;padding:1rem 1.2rem;
+  display:flex;align-items:center;gap:.9rem;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.choice:hover .choice-body{transform:translateY(-2px)}
+.choice input:checked + .choice-body{background:var(--sun-soft);box-shadow:var(--pop);transform:translate(-1px,-1px)}
+.choice input:focus-visible + .choice-body{outline:4px solid var(--grape);outline-offset:3px}
+.choice .tick{margin-left:auto;width:1.8rem;height:1.8rem;border-radius:50%;border:var(--line);background:#fff;
+  display:grid;place-items:center;color:transparent;font-size:.8rem}
+.choice input:checked + .choice-body .tick{background:var(--mint);color:var(--ink)}
+.choice-pill .choice-body{padding:.5rem 1.1rem;border-radius:999px}
+
+/* Area unggah */
+.dropzone{position:relative;border:3px dashed var(--ink);border-radius:20px;background:#fff;padding:1rem 1.1rem;transition:background .15s}
+.dropzone:hover{background:var(--sun-soft)}
+.dropzone.has-file{border-style:solid;background:var(--mint-soft)}
+
+/* ---------- Label status ---------- */
+.chip{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .8rem;border:2px solid var(--ink);
+  border-radius:999px;font-weight:800;font-size:.78rem;background:#fff;white-space:nowrap}
+.chip-sun{background:var(--sun)} .chip-mint{background:var(--mint)} .chip-coral{background:var(--coral)}
+.chip-cloud{background:var(--cloud-deep)} .chip-grape{background:var(--grape-soft)}
+
+/* ---------- Balok abjad (PAUD) ---------- */
+.abc{width:4.2rem;height:4.2rem;display:grid;place-items:center;border:var(--line);border-radius:16px;box-shadow:var(--pop);
+  font-family:'Baloo 2',sans-serif;font-weight:800;font-size:2.3rem;transform:rotate(var(--r,0deg));
+  animation:drop .95s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i,0) * .16s + .25s)}
+.abc-sm{width:3rem;height:3rem;font-size:1.6rem;border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
+@keyframes drop{
+  0%{transform:translateY(-320px) rotate(calc(var(--r,0deg) - 50deg));opacity:0}
+  50%{opacity:1}
+  100%{transform:translateY(0) rotate(var(--r,0deg))}
+}
+
+/* ---------- Gerak ---------- */
+.cloud-drift{position:absolute;left:0;animation:drift linear infinite;pointer-events:none}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(115vw)}}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+.reveal{opacity:0;transform:translateY(26px) rotate(var(--r,0deg));transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1.2);
+  transition-delay:calc(var(--d,0) * 1ms)}
+.reveal.in{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}
+.pop-in{animation:popin .35s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes popin{from{opacity:0;transform:scale(.85) translateY(12px)}to{opacity:1;transform:none}}
+.pulse-ring{animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{box-shadow:var(--pop),0 0 0 0 rgba(95,217,163,.7)}100%{box-shadow:var(--pop),0 0 0 16px rgba(95,217,163,0)}}
+.confetti-piece{position:fixed;top:-20px;z-index:9999;width:10px;height:14px;border:2px solid var(--ink);border-radius:3px;
+  pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+
+/* ---------- Slideshow hero ---------- */
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s ease}
+.active-slide{opacity:1}
+.arch{border:4px solid var(--ink);border-radius:999px 999px 32px 32px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;background:var(--cloud-deep)}
+.dot{width:.8rem;height:.8rem;border-radius:50%;border:2.5px solid var(--ink);background:#fff;cursor:pointer;padding:0;transition:background .2s,transform .2s}
+.dot.on{background:var(--sun);transform:scale(1.25)}
+
+/* ---------- Papan nama ---------- */
+.signboard{position:relative;display:inline-block;background:#fff;border:var(--line);border-radius:18px;padding:.4rem 1.2rem;
+  box-shadow:var(--pop);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.05rem}
+.signboard::before,.signboard::after{content:"";position:absolute;top:-20px;width:3px;height:20px;background:var(--ink)}
+.signboard::before{left:20%} .signboard::after{right:20%}
+
+/* ---------- Foto polaroid & selotip ---------- */
+.polaroid{background:#fff;border:var(--line);border-radius:10px;padding:.7rem .7rem 1.2rem;box-shadow:var(--pop)}
+.tape{position:absolute;top:-14px;left:50%;width:6rem;height:1.7rem;transform:translateX(-50%) rotate(-3deg);
+  background:rgba(255,201,60,.85);border:2px solid var(--ink)}
+
+/* ---------- Jalur progres siswa ---------- */
+.trail{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding-top:3rem}
+.trail-line{position:absolute;left:12.5%;right:12.5%;top:calc(3rem + 1.5rem - 4px);height:8px;border:2.5px solid var(--ink);border-radius:99px;background:#fff}
+.trail-fill{position:absolute;left:12.5%;top:calc(3rem + 1.5rem - 4px);height:8px;border:2.5px solid var(--ink);border-radius:99px;
+  background:var(--mint);width:calc(75% * var(--p,0));animation:grow 1.4s cubic-bezier(.3,.9,.3,1) both}
+@keyframes grow{from{width:0}}
+.trail-mascot{position:absolute;top:.2rem;width:3rem;height:3rem;margin-left:-1.5rem;left:calc(12.5% + 75% * var(--p,0));animation:walk 1.4s cubic-bezier(.3,.9,.3,1) both}
+@keyframes walk{from{left:12.5%}}
+.trail-mascot img{animation:bob 2.6s ease-in-out 1.4s infinite}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center}
+.node-dot{width:3rem;height:3rem;display:grid;place-items:center;border-radius:50%;border:var(--line);background:#fff;
+  font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.2rem;color:var(--ink-soft);z-index:1}
+.node-done .node-dot{background:var(--mint);color:var(--ink)}
+.node-active .node-dot{background:var(--sun);color:var(--ink);box-shadow:var(--pop)}
+.node-todo .node-dot{border-style:dashed}
+.node span.t{font-weight:800;font-size:.8rem}
+
+/* ---------- Dashboard (sidebar) ---------- */
+.sidebar{background:var(--ink);color:#fff;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:22px 22px}
+.side-link{display:flex;align-items:center;gap:.75rem;padding:.65rem 1rem;border-radius:16px;font-weight:800;
+  border:3px solid transparent;color:#DCE3FF;transition:background .15s,transform .15s}
+.side-link:hover{background:rgba(255,255,255,.1)}
+.side-link i{width:1.3rem;text-align:center}
+.side-link.active{background:var(--sun);color:var(--ink);border-color:#fff;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.stat{border:var(--line);border-radius:22px;box-shadow:var(--pop);padding:1rem 1.2rem}
+.stat b{font-family:'Baloo 2',sans-serif;font-size:2.4rem;line-height:1;display:block}
+.tbl th{background:var(--sun-soft);font-family:'Baloo 2',sans-serif;font-size:.85rem;text-align:left;padding:.8rem 1rem;border-bottom:var(--line)}
+.tbl td{padding:.9rem 1rem;vertical-align:top;border-bottom:2px dashed rgba(27,37,89,.18)}
+.tbl tbody tr:hover{background:var(--cloud)}
+.toast{position:fixed;top:1rem;right:1rem;z-index:9998;animation:popin .35s cubic-bezier(.3,1.5,.5,1) both}
+.fab-wa{position:fixed;right:1rem;bottom:1rem;z-index:40;width:3.5rem;height:3.5rem;display:grid;place-items:center;
+  border:var(--line);border-radius:50%;background:var(--mint);box-shadow:var(--pop);font-size:1.7rem;color:var(--ink);transition:transform .15s}
+.fab-wa:hover{transform:scale(1.08) rotate(-6deg)}
+
+/* ---------- Hormati preferensi kurangi gerak ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+/* ---------- Cetak ---------- */
+@media print{
+  body{background:#fff!important}
+  .sticker,.sticker-flat{box-shadow:none!important}
+}
